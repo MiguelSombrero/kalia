@@ -316,6 +316,36 @@ search field at launch, the tap on the Profile tab landed on its Search key
 another flow that taps a tab straight after launch can still meet it (COULD-172
 in [the quality backlog](tasks/quality-backlog.md)).
 
+**`Assertion is false: "Use without an account|Username or email|…" is visible`,
+and the screenshot shows Keycloak's form fully drawn.** Chrome listed no field
+inside the form for the whole minute, so the flow had nothing to match, though
+the page was on screen with the cursor in the username field. **The cause is
+unknown.** Seen in 2 of the 19 runs that reached the flows between PR 731's merge
+and 2026-11-28 12:00 UTC, both in `cellar-opens-entry.yaml`, the third flow of
+the run to sign in: runs 46126668236 (first attempt; its second passed) and
+46139041032 on `dev`. It can hit any flow that signs in. To tell it apart:
+
+- In the job's printed stack logs, the last `openid-connect/auth` request answered
+  `200` and no `login-actions/authenticate` follows it. A new Chrome screen over
+  the form would look the same, so confirm it in the `maestro-output` artifact.
+- The failing flow's screenshot shows the username and password fields and the
+  button.
+- Its saved view tree has the form's box with nothing in it. From
+  `maestro-output/android/`:
+  `jq -c '.. | objects | select((.attributes."resource-id" // "") | startswith("kc-form")) | [.attributes."resource-id", (.children | length)]' */*/screen-hierarchy/*.json`
+  ends in a `0`, at `kc-form` in one run and at `kc-form-login` in the other,
+  while the page title and the registration link are listed.
+
+Maestro is not what loses the fields: the pinned version clears Android's
+accessibility cache before each read of the screen and logs every child it
+leaves out (`Null child`, `Skipping invisible child` in `device-logcat.txt`),
+and it logged none for the form. Chrome's lines around the failing page load in
+`device-logcat.txt` showed nothing that explains it. If the
+earlier sign-ins of the same run passed, re-run the job (`gh run rerun <id>
+--failed`). If every flow that signs in fails this way and the diff touches
+`keycloak/themes/`, suspect the page. A change to the flow that would get past
+it is SHOULD-148 in [the quality backlog](tasks/quality-backlog.md).
+
 **`[Failed] Sign in through Keycloak and read the profile from the stack`.**
 Open the failing step's screenshot in `maestro-output/android/`. The app's own
 sign-in sheet still showing means the tap missed its button: the flow taps it

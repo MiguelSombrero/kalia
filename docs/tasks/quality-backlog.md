@@ -56,7 +56,7 @@ somewhere else. An issue that comes back after its task is done is a
 regression and gets a new ID, and its description names the ID it
 repeats, so the recurrence stays visible once the old entry is gone.
 
-**Highest issued:** MUST-28 · SHOULD-147 · COULD-175
+**Highest issued:** MUST-28 · SHOULD-148 · COULD-175
 
 ## MUST
 
@@ -302,6 +302,17 @@ repeats, so the recurrence stays visible once the old entry is gone.
   call before judging, with a test in `scripts/mobile-ios-device.test.mjs`. Found
   installing the build of
   [iteration 12 task 06](iteration-12/06-design-the-bottle-form.md).
+- **SHOULD-148** *(confirmed 2026-11-28)* **[needs decision]** — The Android
+  Maestro job, a required check, can fail because Chrome lists no field in
+  Keycloak's drawn sign-in form
+  ([ci-playbook](../ci-playbook.md#mobile-e2e-maestro-android)); the cause is
+  unknown. The username field takes focus by itself, and on a local emulator
+  typing the username, Tab, the password and Enter, naming no field, signed in
+  5 times of 5, so `mobile/.maestro/subflows/sign-in-as-testuser.yaml` could do
+  that on Android when the fields do not appear, and warn in the job's log so the
+  uses can be counted. Against it: it has never been tried against the failing
+  state, which was not reproduced, and it would also pass a sign-in page whose
+  fields assistive technology cannot see.
 
 ## COULD
 
