@@ -312,7 +312,8 @@ repeats, so the recurrence stays visible once the old entry is gone.
   that on Android when the fields do not appear, and warn in the job's log so the
   uses can be counted. Against it: it has never been tried against the failing
   state, which was not reproduced, and it would also pass a sign-in page whose
-  fields assistive technology cannot see.
+  fields assistive technology cannot see. The product owner answered "not now"
+  on 2026-11-28; ask again if the failure keeps costing re-runs.
 
 ## COULD
 
