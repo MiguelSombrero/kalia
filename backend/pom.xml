@@ -121,7 +121,7 @@
 		<dependency>
 			<groupId>org.springdoc</groupId>
 			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-			<version>3.2.0</version>
+			<version>3.2.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.postgresql</groupId>
@@ -129,7 +129,7 @@
 			<!-- Overrides the Spring Boot 4.1.0 BOM's 42.7.11, which carries
 			     CVE-2026-54291 (SCRAM-SHA-256-PLUS downgrade); fixed in 42.7.12.
 			     Remove the override once the parent BOM catches up. -->
-			<version>42.7.14</version>
+			<version>42.7.15</version>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
