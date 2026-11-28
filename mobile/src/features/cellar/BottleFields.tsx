@@ -22,11 +22,10 @@ export const useBottleForm = (initial: BottleFormValues = NEW_BOTTLE) => {
     handleSubmit,
     setValue,
     trigger,
-    reset,
     formState: { errors, isSubmitting },
   } = useForm<BottleFormValues>({ resolver: zodResolver(bottleFormSchema), defaultValues: initial });
   const values = useWatch({ control }) as BottleFormValues;
-  return { values, errors, isSubmitting, invalid: Object.keys(errors).length > 0, handleSubmit, setValue, trigger, reset };
+  return { values, errors, isSubmitting, invalid: Object.keys(errors).length > 0, handleSubmit, setValue, trigger };
 };
 
 type BottleFieldsProps = { mode: "add" | "edit"; form: ReturnType<typeof useBottleForm> };

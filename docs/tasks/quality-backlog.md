@@ -56,7 +56,7 @@ somewhere else. An issue that comes back after its task is done is a
 regression and gets a new ID, and its description names the ID it
 repeats, so the recurrence stays visible once the old entry is gone.
 
-**Highest issued:** MUST-28 · SHOULD-148 · COULD-175
+**Highest issued:** MUST-28 · SHOULD-150 · COULD-175
 
 ## MUST
 
@@ -314,6 +314,22 @@ repeats, so the recurrence stays visible once the old entry is gone.
   state, which was not reproduced, and it would also pass a sign-in page whose
   fields assistive technology cannot see. The product owner answered "not now"
   on 2026-11-28; ask again if the failure keeps costing re-runs.
+- **SHOULD-149** *(confirmed 2026-11-28)* — a signed-out visitor to the phone's
+  Cellar tab is told "Coming soon" (`mobile/src/features/cellar/CellarScreen.tsx`,
+  `placeholder.comingSoon`, held by `CellarScreen.test.tsx`), though the
+  signed-in cellar lists their beers. The line should go. Found walking
+  [iteration 12 task 07](iteration-12/07-design-the-add-action-and-finding-the-beer-to-add.md)'s
+  prototype.
+- **SHOULD-150** *(confirmed 2026-11-28)* — no task builds the Add form for a
+  beer opened from the Cellar tab. The product owner chose that on a cellar entry
+  the tab bar's Add names the beer ("Add bottles of …") and opens the form filled
+  in with it, as the entry's own "Add a bottle" does
+  ([design record](../design-records/iteration-12-07-add-form.md)); today both
+  open the empty Add sheet.
+  [Task 08](iteration-12/08-a-user-adds-bottles-of-a-beer-from-its-page.md)
+  covers a beer's catalog page, where the sheet hides the tab bar, and
+  [task 09](iteration-12/09-a-user-finds-a-beer-to-add-from-the-add-action-or-the-cellar.md)
+  covers an empty form. Whichever mounts the form for a beer should take this.
 
 ## COULD
 

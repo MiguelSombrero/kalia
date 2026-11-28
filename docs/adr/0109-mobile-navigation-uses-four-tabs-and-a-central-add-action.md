@@ -3,6 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-11-09
 - **Amended:** 2026-11-13 by [design record](../design-records/iteration-11-22-mobile-tab-icons.md) — the tab icons are no longer placeholders
+- **Amended:** 2026-11-28 by [design record](../design-records/iteration-12-07-add-form.md) — Add opens the Add form, not a sheet about scanning
 
 ## Context
 
@@ -16,7 +17,14 @@ platform conventions and accessible alternatives to gestures.
 **Mobile navigation uses Feed, Catalog, a central Add action, Cellar and Profile in that order, with filters and beer details presented as sheets.**
 
 The Add action opens a sheet that explains scanning is not yet available and
-offers the catalog as the usable route. A signed-out visitor sees a cellar
+offers the catalog as the usable route.
+
+> **Amended 2026-11-28.** Scanning was dropped. The Add action opens a sheet
+> holding the Add form, which finds the beer and takes its bottles, and on a
+> cellar entry names that beer
+> ([design record](../design-records/iteration-12-07-add-form.md)).
+
+ A signed-out visitor sees a cellar
 invitation and can start sign-in from its context; sign-in still uses the
 system browser under [ADR-0095](0095-the-mobile-app-signs-in-as-a-public-pkce-client-holds-an-offline-token-and-calls-spring-directly-through-the-edge.md).
 Sheets have an explicit close action as well as native dismissal. Android
