@@ -1,9 +1,10 @@
 import { View } from "react-native";
 
-import { square } from "@/components/metrics";
 import { useBeerStyleColours } from "@/lib/design/beerStyleColours";
 import { theme } from "@/lib/design/theme.generated";
 import { createThemedStyles } from "@/lib/design/themedStyles";
+
+import { square } from "./metrics";
 
 const SWATCH_SIZE = 22;
 

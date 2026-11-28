@@ -7,6 +7,7 @@ import { theme } from "@/lib/design/theme.generated";
 import { createThemedStyles } from "@/lib/design/themedStyles";
 import { useReducedMotion } from "@/lib/motion/reducedMotion";
 
+import { NoticeHost } from "./NoticeHost";
 import { TextButton } from "./TextButton";
 
 type SheetProps = {
@@ -109,6 +110,7 @@ export const Sheet = ({ title, closeLabel, closeAccessibilityLabel, onClose, clo
           children
         )}
         {bar}
+        <NoticeHost style={styles.notice} />
         {footer ? <View style={styles.footer}>{footer}</View> : null}
       </View>
     </SafeAreaView>
@@ -121,5 +123,6 @@ const useStyles = createThemedStyles((colors) => ({
   header: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", paddingHorizontal: theme.spacing.small, paddingTop: theme.spacing.small },
   title: { ...textStyle("item-title", "bold"), color: colors.foreground, paddingHorizontal: theme.spacing.small, flexBasis: "100%" },
   body: { padding: theme.spacing.medium, paddingBottom: theme.spacing.large },
+  notice: { paddingHorizontal: theme.spacing.medium, paddingVertical: theme.spacing.small },
   footer: { padding: theme.spacing.medium, borderTopWidth: 1, borderTopColor: colors.divider, backgroundColor: colors.surface },
 }));

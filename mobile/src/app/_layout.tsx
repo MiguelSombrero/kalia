@@ -2,6 +2,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { Platform } from "react-native";
 
+import { TabBarNotice } from "@/components/TabBarNotice";
 import { AppGate } from "@/features/app-config";
 import { CrashBoundary, installUncaughtErrorHandler, UncaughtErrorGate } from "@/features/crash-recovery";
 import { registerMobileTransport } from "@/lib/api/registerTransport";
@@ -37,6 +38,7 @@ const RootLayout = () => {
               <Stack.Screen name="beers/[id]" options={{ presentation: "formSheet", sheetAllowedDetents: [0.95] }} />
               <Stack.Screen name="sign-in-sheet" options={{ presentation: "formSheet", sheetAllowedDetents: Platform.select({ android: [0.9], default: [0.5, 0.9] }) }} />
             </Stack>
+            <TabBarNotice />
           </FontGate>
         </AppGate>
       </AppProviders>

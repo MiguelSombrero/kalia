@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { type ColorValue, Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { TAB_BAR_CONTENT_HEIGHT } from "@/components/metrics";
 import { tabLabelScale, textStyle } from "@/lib/design/fonts";
 import { theme } from "@/lib/design/theme.generated";
 import { createThemedStyles } from "@/lib/design/themedStyles";
@@ -13,8 +14,6 @@ import { useReducedMotion } from "@/lib/motion/reducedMotion";
 import { AddIcon } from "./AddIcon";
 import { TabIcon } from "./TabIcon";
 import { ICON_BOX, type TabIconName } from "./tabIcons";
-
-export const BAR_CONTENT_HEIGHT = 64;
 
 const tabOptions = (title: string, icon: TabIconName) => ({
   title,
@@ -37,7 +36,7 @@ export const AppTabs = () => {
         headerShown: false,
         animation: reducedMotion ? "none" : "fade",
         transitionSpec: { animation: "timing", config: { duration: theme.duration.tab, easing: easingFor("in-out") } },
-        tabBarStyle: [styles.bar, { height: BAR_CONTENT_HEIGHT + insets.bottom }],
+        tabBarStyle: [styles.bar, { height: TAB_BAR_CONTENT_HEIGHT + insets.bottom }],
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors["muted-foreground"],
         tabBarIconStyle: ICON_BOX,

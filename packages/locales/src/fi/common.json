@@ -213,7 +213,6 @@
   "mobileNavigation": {
     "add": "Lisää",
     "addTitle": "Lisää olut",
-    "scanComingSoon": "Pullon skannaus tulee myöhemmin. Etsi olut nyt katalogista.",
     "browse": "Etsi katalogista",
     "close": "Sulje",
     "signInHint": "Kirjaudu sisään käyttääksesi kellaria ja profiilia.",
@@ -798,7 +797,8 @@
     },
     "noMatch": "Kellarisi oluet eivät vastaa hakua ”{{query}}”.",
     "loadFailed": "Kellarisi lataaminen ei onnistunut.",
-    "refreshFailed": "Kellarisi päivittäminen ei onnistunut. Näkyvät tiedot voivat olla vanhentuneita."
+    "refreshFailed": "Kellarisi päivittäminen ei onnistunut. Näkyvät tiedot voivat olla vanhentuneita.",
+    "headerAdd": "Lisää olut"
   },
   "cellarEntry": {
     "back": "Takaisin kellariin",
@@ -818,5 +818,23 @@
     "clearDate": "Tyhjennä päivä",
     "clearDateFor": "Tyhjennä päivä: {{field}}",
     "clear": "Tyhjennä"
+  },
+  "addForm": {
+    "search": {
+      "label": "Hae oluen nimellä",
+      "placeholder": "Oluen nimi"
+    },
+    "hint": "Hae olutta sen nimellä.",
+    "held": "Kellarissasi",
+    "noMatch": "Yksikään olut ei vastaa hakua ”{{query}}”.",
+    "suggest": "Lisää uusi olut ”{{query}}”",
+    "searchFailed": "Oluiden haku epäonnistui.",
+    "change": "Vaihda olut",
+    "signIn": {
+      "title": "Kirjaudu sisään lisätäksesi pulloja",
+      "hint": "Kellari pitää kirjaa pulloistasi."
+    },
+    "added_one": "Lisätty {{count}} pullo: {{beer}}.",
+    "added_other": "Lisätty {{count}} pulloa: {{beer}}."
   }
 }
