@@ -1,6 +1,6 @@
 # Task 07: Design the Add action and finding the beer to add
 
-- **Status:** refined
+- **Status:** done
 - **Iteration:** [12](../iteration-12.md)
 - **Covers:** DW-1
 - **Kind:** design
@@ -108,24 +108,24 @@ standing intent goes in [`docs/design.md`](../../design.md).
 
 ## Acceptance criteria
 
-- [ ] The product owner chose from built alternatives, at minimum what the Add
+- [x] The product owner chose from built alternatives, at minimum what the Add
       action opens and how a result, the way on from no match to a
       suggestion and the end of the add are shown, each
       judged at the largest text size in both locales; a design record holds
       the directions and the choice and names ADR-0109 in `Departs from`
-- [ ] ADR-0109 carries an `Amended` line pointing to the record, and the
+- [x] ADR-0109 carries an `Amended` line pointing to the record, and the
       scan-not-yet-available copy and its `en` and `fi` strings are gone
-- [ ] A component test finds the Add action, the beer field, a result and the
+- [x] A component test finds the Add action, the beer field, a result and the
       close action by role and accessible name, and shows the form's empty,
       no-match-going-on-to-suggest, beer-already-held, pending-beer,
       filled-in-from-a-beer's-page and signed-out states
-- [ ] A component test renders a result with a long Finnish beer and brewery
+- [x] A component test renders a result with a long Finnish beer and brewery
       name at the largest font scale, reading in full
-- [ ] `docs/design.md` carries the chosen behaviour as standing intent, and
+- [x] `docs/design.md` carries the chosen behaviour as standing intent, and
       `scripts/check-design-tokens.mjs` and `scripts/check-contrast.mjs` pass
       over it
-- [ ] The product owner signed off the built behaviour live, on both platforms
-- [ ] `make verify-fast` is green
+- [x] The product owner signed off the built behaviour live, on both platforms
+- [x] `make verify-fast` is green
 
 ## Notes
 

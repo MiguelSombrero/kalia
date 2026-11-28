@@ -115,3 +115,39 @@ its owner, and what an add refused says is
 No route mounts it until
 [task 09](../tasks/iteration-12/09-a-user-finds-a-beer-to-add-from-the-add-action-or-the-cellar.md);
 until then the Add sheet offers the catalog and says nothing of scanning.
+
+## Agreed departures
+
+- **Show more.** The native rounds listed every match. The built form shows what
+  its owner has and a Show more button when there is more, as the brewery picker
+  does ([`docs/design.md`](../design.md#mobile-catalog-search-and-filters)); the
+  product owner tried it before signing off.
+- **A new beer's fields are not built here.** The built form offers the way on,
+  and the fields chosen in the rounds are
+  [task 26](../tasks/iteration-12/26-a-user-suggests-a-beer-the-catalog-lacks-while-adding-bottles-of-it.md)'s.
+
+## Sign-off
+
+The product owner named A in the first native round on 2026-11-28, settled the
+separate choices the same day and confirmed the combination built together in a
+second round. The agent had checked the confirmed prototype on the Android
+emulator.
+
+On the same day they signed off the built form on the iOS Simulator, the Android
+emulator and their iPhone in phone mode, on a release build. The built form was
+put on the screens through a build that was not committed: it passed sample beers
+in, signed in for real, added nothing, and put a button at the foot of a beer's
+page. No route in the app mounts the form, and what ships until
+[task 09](../tasks/iteration-12/09-a-user-finds-a-beer-to-add-from-the-add-action-or-the-cellar.md)
+is the Add sheet offering the catalog; that sheet was not shown to the product
+owner as such, only described.
+
+They walked it with VoiceOver on the iPhone in Finnish and dark mode, the
+settings their phone is in ([ADR-0075](../adr/0075-the-accessibility-bar-is-wcag-2-2-aa.md)),
+signed it off and reported nothing from the walk.
+
+The agent looked at the largest text size on the iOS Simulator in Finnish: the
+cellar's header button and the form's rows with the long sample name. The chosen
+beer's card at that size is held by a component test only.
+
+Not done: TalkBack, which nobody has walked.
