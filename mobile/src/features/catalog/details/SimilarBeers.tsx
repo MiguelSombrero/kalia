@@ -2,12 +2,12 @@ import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 
 import { EDGE } from "@/components/metrics";
+import { StyleSwatch } from "@/components/StyleSwatch";
 import { textStyle } from "@/lib/design/fonts";
 import { theme } from "@/lib/design/theme.generated";
 import { createThemedStyles } from "@/lib/design/themedStyles";
 import { PressFeedback } from "@/lib/motion/PressFeedback";
 
-import { StyleSwatch } from "../filters/StyleSwatch";
 import type { BeerSummary } from "../types";
 
 type SimilarBeersProps = { beers: BeerSummary[]; language: string; onOpen: (id: string) => void };

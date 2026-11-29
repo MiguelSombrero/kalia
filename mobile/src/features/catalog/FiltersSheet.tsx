@@ -6,6 +6,7 @@ import { ActionButton } from "@/components/ActionButton";
 import { ChoiceRow } from "@/components/ChoiceRow";
 import { FieldRow } from "@/components/FieldRow";
 import { Sheet } from "@/components/Sheet";
+import { StyleSwatch } from "@/components/StyleSwatch";
 import { TextButton } from "@/components/TextButton";
 import { textStyle, titleScale } from "@/lib/design/fonts";
 import { theme } from "@/lib/design/theme.generated";
@@ -15,7 +16,6 @@ import { countryName } from "@/lib/i18n/countryNames";
 import { FilterPicker } from "./filters/FilterPicker";
 import { emptyFilters, type Filters, sheetFilterCount, SORTS, strengthError } from "./filters/model";
 import { StrengthFields } from "./filters/StrengthFields";
-import { StyleSwatch } from "./filters/StyleSwatch";
 import { useResultCount } from "./hooks/useFilterOptions";
 
 type Page = "form" | "style" | "brewery" | "country";

@@ -41,10 +41,11 @@ it("keeps its controls available at the largest text scale", async () => {
 it.each([
   ["en", "Add a beer", "Close", "Find it in the catalog"],
   ["fi", "Lisää olut", "Sulje", "Etsi katalogista"],
-] as const)("offers visible dismissal and catalog navigation in %s", async (locale, title, close, browse) => {
+] as const)("offers visible dismissal and catalog navigation, with no word of scanning, in %s", async (locale, title, close, browse) => {
   await renderWithLocale(<AddActionSheet />, locale);
   expect(screen.getByTestId("sheet")).toBeOnTheScreen();
   expect(screen.getByRole("heading", { name: title })).toBeOnTheScreen();
+  expect(screen.queryByText(/scann|skann|viivakoodi/i)).toBeNull();
   await fireEvent.press(screen.getByRole("button", { name: close }));
   expect(mockBack).toHaveBeenCalledTimes(1);
   await fireEvent.press(screen.getByRole("button", { name: browse }));

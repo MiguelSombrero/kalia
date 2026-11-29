@@ -32,3 +32,4 @@ Add a line when adding a record: its link, then the choice in one clause.
 - [Iteration 12 task 02: the Cellar tab's list](iteration-12-02-cellar-list.md) — a flat list of colour-field rows with one totals line, and a find field and Sort button in a bar above the tab bar (direction D).
 - [Iteration 12 task 03: the Cellar tab's entry and its bottles](iteration-12-03-cellar-entry.md) — a pushed screen with a colour-field head over one list of bottles in vintage order, a row each with a container picture and its dates (direction E).
 - [Iteration 12 task 06: the bottle form](iteration-12-06-bottle-form.md) — a quantity stepper and one row for each date that opens the platform's calendar, as one form for add and edit (direction A).
+- [Iteration 12 task 07: the Add action and finding the beer](iteration-12-07-add-form.md) — one sheet that unfolds, beer field first and the bottle fields once a beer is chosen, and a notice when the add is done (direction A).

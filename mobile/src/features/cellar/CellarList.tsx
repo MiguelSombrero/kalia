@@ -79,7 +79,14 @@ export const CellarList = ({ entries, refreshing, onRefresh, notice, onOpen, onA
 
   const header = (
     <View>
-      <ScreenTitle>{t("nav.cellar")}</ScreenTitle>
+      <View style={styles.titleRow}>
+        <ScreenTitle>{t("nav.cellar")}</ScreenTitle>
+        {entries.length > 0 ? (
+          <PressFeedback role="button" accessibilityLabel={t("cellarList.headerAdd")} onPress={onAdd} style={styles.add}>
+            <Text style={styles.addLabel}>{`+ ${t("cellarList.headerAdd")}`}</Text>
+          </PressFeedback>
+        ) : null}
+      </View>
       {notice}
       {entries.length > 0 ? (
         <Text role="summary" style={styles.totals}>
@@ -134,6 +141,9 @@ export const CellarList = ({ entries, refreshing, onRefresh, notice, onOpen, onA
 
 const useStyles = createThemedStyles((colors) => ({
   root: { flex: 1 },
+  titleRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: theme.spacing.small },
+  add: { minHeight: theme.spacing.touch, justifyContent: "center", paddingHorizontal: theme.spacing.medium, borderRadius: theme.radius.card, backgroundColor: colors.primary },
+  addLabel: { ...textStyle("body", "bold"), color: colors["primary-foreground"] },
   totals: { ...textStyle("body", "medium"), color: colors.foreground, marginBottom: theme.spacing.medium },
   bar: { flexDirection: "row", alignItems: "stretch", gap: theme.spacing.small, paddingVertical: theme.spacing.small, marginBottom: theme.spacing.small },
   barStacked: { flexDirection: "column" },

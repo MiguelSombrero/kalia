@@ -122,7 +122,7 @@ describe("AppTabs", () => {
   it("opens the Add sheet instead of selecting the Add route", async () => {
     await renderApp("en");
     await screen.findByRole("heading", { name: "Catalog" });
-    await fireEvent.press(screen.getByLabelText("Add a beer"));
+    await fireEvent.press(screen.getByRole("button", { name: "Add a beer" }));
     expect(await screen.findByRole("heading", { name: "Add a beer" })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole("button", { name: "Close" }));
     expect(await screen.findByRole("heading", { name: "Catalog" })).toBeOnTheScreen();

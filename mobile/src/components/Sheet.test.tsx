@@ -1,8 +1,9 @@
-import { act, fireEvent, screen } from "@testing-library/react-native";
+import { act, fireEvent, screen, within } from "@testing-library/react-native";
 import { useRef, useState } from "react";
 import { AccessibilityInfo, type HostInstance, ScrollView, Text, View } from "react-native";
 
 import { theme } from "@/lib/design/theme.generated";
+import { clearNotice, showNotice } from "@/lib/notice/store";
 import { MODES, systemIs, withLargestFont } from "@/testing/colorMode";
 import { layOut } from "@/testing/layOut";
 import { renderWithLocale } from "@/testing/renderWithLocale";
@@ -23,6 +24,20 @@ describe("Sheet", () => {
 
     expect(screen.getByTestId("sheet")).toHaveStyle({ backgroundColor: theme.colors[mode].surface });
     expect(screen.getByRole("heading", { name: "Lisää olut" })).toHaveStyle({ color: theme.colors[mode].foreground });
+  });
+
+  it("shows a notice inside itself, where a notice drawn behind it would not be seen", async () => {
+    await renderWithLocale(
+      <Sheet title="Olut" closeLabel="Sulje" onClose={() => undefined}>
+        <Text>body</Text>
+      </Sheet>,
+      "fi",
+    );
+
+    await act(async () => showNotice("Lisätty 1 pullo: Karhu."));
+
+    expect(within(screen.getByTestId("sheet")).getByText("Lisätty 1 pullo: Karhu.")).toBeOnTheScreen();
+    await act(async () => clearNotice());
   });
 
   it("closes", async () => {

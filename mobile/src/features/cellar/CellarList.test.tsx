@@ -191,3 +191,23 @@ describe("CellarList", () => {
     expectAccessibleStructure();
   });
 });
+
+describe("CellarList header", () => {
+  it.each([
+    ["en", "Add beer"],
+    ["fi", "Lisää olut"],
+  ] as const)("opens the add from a button beside the title in %s", async (locale, name) => {
+    await renderList(entries, locale);
+
+    await fireEvent.press(screen.getByRole("button", { name }));
+
+    expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+
+  it("is left to the empty cellar's own action when nothing is held", async () => {
+    await renderList([]);
+
+    expect(screen.getByRole("button", { name: "Add a bottle" })).toBeOnTheScreen();
+    expect(screen.queryByRole("button", { name: "Add beer" })).toBeNull();
+  });
+});

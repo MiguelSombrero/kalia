@@ -76,6 +76,7 @@ Feed, Catalog, a central Add action, Cellar and Profile stay in that order.
 Add, filters and beer details open as sheets with a visible dismissal; the
 platform supplies its own navigation chrome. The one exception is
 [a beer in the cellar](#mobile-cellar-entry), which is pushed inside its tab.
+Add opens [the Add form](#mobile-add-form).
 Screen-specific layout remains for the corresponding screen task.
 ([ADR-0109](adr/0109-mobile-navigation-uses-four-tabs-and-a-central-add-action.md))
 
@@ -236,6 +237,9 @@ to the entry that opens from the row.
   button take a full-width line each, and a row stacks its strength under its text.
   At every size a long name wraps beside the strength and never pushes it off. No text sits in a fixed height.
 - **A row is a button** that opens [its entry](#mobile-cellar-entry).
+- **"+ Add beer" sits beside the title,** the cellar's own way into
+  [the Add form](#mobile-add-form), and wraps under it at large text sizes. The
+  empty cellar has its main action instead.
 - **Not decided here.** The list's loading, error and offline states.
 
 ## Mobile cellar entry
@@ -322,6 +326,45 @@ under the beer it adds to; an edit opens it with the beer fixed.
   loses its frame and takes the sheet's whole width, or its last day of the week
   is cut off. The stepper wraps,
   nothing is cut or sits in a fixed height, and the form scrolls above the bar.
+
+## Mobile add form
+
+The one way to put bottles in the cellar: find the beer, then say what the
+bottles are ([design record](design-records/iteration-12-07-add-form.md)).
+
+- **One sheet that unfolds.** It opens tall, titled "Add a beer", with Close and
+  the beer field first. Choosing a beer replaces the search with the beer's
+  colour field, a Change beer button and the [bottle fields](#mobile-bottle-form),
+  with Add in a bar at the foot; the title becomes "Add bottles". Nothing is a
+  separate step.
+- **Before typing, the beers held,** in name order with how many of each, and no
+  withdrawn beer, so more of one is a single press; with an empty cellar, one
+  line saying to search by the beer's name. The keyboard waits for the field to
+  be pressed.
+- **The search is by beer name.** A result says the brewery but is not found by
+  it.
+- **A result is a compact row,** not a colour field: the style's swatch, the name,
+  brewery and style, what is held ("6 in your cellar"), "Waiting for review" for
+  one's own pending beer, and the strength.
+- **The way on to a new beer is always under the results,** and is the main action
+  when nothing matches, which is also announced.
+- **A beer already known comes filled in:** from its page, from its cellar entry,
+  or from the tab bar's button on that entry.
+- **The tab bar's button is named by what it adds:** "Add a beer", and on a cellar
+  entry "Add bottles of" that beer. A beer's page covers the tab bar, so it
+  carries its own "Add bottles of …" button in a bar at its foot.
+- **Signed out, sign in comes first,** inside the sheet, with the beer shown when
+  there is one; the form follows the sign-in.
+- **A new beer is entered in the same sheet,** where the search was, with a way
+  back to it: a note that others see it after review, then name, brewery (found,
+  or new with its country and an optional city), style and strength, then the
+  bottle fields. Brewery, country and style are chosen on their own pages inside
+  the sheet, and a found brewery's beers are offered to pick instead.
+- **An add waits for the server.** The button says "Adding…" and is inert until
+  the answer; then the sheet closes to where it was opened and
+  [a notice](#feedback-and-errors) says how many bottles of which beer were added.
+- **At large text sizes** a row and the beer's card stack their strength under the
+  names, a long name wraps, and nothing sits in a fixed height.
 
 ## Mobile motion
 
@@ -711,7 +754,10 @@ How Kalia tells a visitor what happened. Chosen in
 - **The outcome of something already done is a toast, and it goes away.** A
   toast reports success in green or failure in red, the cell beside the
   message, and dismisses itself. Nothing about a save stays on the page once
-  the toast is gone; the page's own state already shows what is now true.
+  the toast is gone; the page's own state already shows what is now true. On
+  the phone it is a notice with the same mark, above the tab bar or, when a sheet
+  is on top, inside that sheet, since one drawn behind it would not be seen; it
+  is announced once and offers no action.
 - **A choice that publishes something asks first. Undoing it does not.**
   Making a cellar public asks once, inline, and lists what becomes visible;
   making it private happens at once.
