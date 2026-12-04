@@ -2,7 +2,7 @@
 
 The app follows [web/CONVENTIONS.md](../web/CONVENTIONS.md) wherever a rule is not about the browser.
 
-- **Layers.** `src/app/` route files only re-export a screen from `src/features/<feature>/index.ts`; a feature never imports another; the update, maintenance and crash screens import nothing that can change under an installed build (`independentScreenFiles`, [ADR-0093](../docs/adr/0093-the-api-is-additive-only-while-an-app-is-installed-and-a-committed-spec-fails-a-breaking-diff.md)). ESLint enforces both; a new policy gets a fixture in `eslint-fixtures/` ([ADR-0012](../docs/adr/0012-orval-api-client.md)).
+- **Layers.** `src/app/` route files re-export a screen from `src/features/<feature>/index.ts` (the one exception composes: `beers/[id].tsx` hands the catalog's screen the cellar's `BeerCellarAction` through the screen's `cellarAction` slot, because a feature never imports another and a route is the only file that may import two); a feature never imports another; the update, maintenance and crash screens import nothing that can change under an installed build (`independentScreenFiles`, [ADR-0093](../docs/adr/0093-the-api-is-additive-only-while-an-app-is-installed-and-a-committed-spec-fails-a-breaking-diff.md)). ESLint enforces both; a new policy gets a fixture in `eslint-fixtures/` ([ADR-0012](../docs/adr/0012-orval-api-client.md)).
 - **A label or colour per API enum value comes from `enumLookup()`** in
   `@kalia/api`, never a `Record` keyed by the enum (ESLint,
   [packages/README.md](../packages/README.md)): an installed app outlives the

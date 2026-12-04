@@ -1,0 +1,48 @@
+appId: fi.kalia.app
+name: A signed-in user adds bottles of a beer from its page and finds them in the cellar
+---
+# Reads the cellar scripts/seed-cellar.mjs puts in place before the flows run:
+# three bottles of Lapin Kulta among "3 beers · 6 bottles".
+- launchApp:
+    clearState: true
+- runFlow: subflows/sign-in-as-testuser.yaml
+- tapOn: "Catalog|Oluet"
+- extendedWaitUntil:
+    visible:
+      id: "beer-row"
+    timeout: 60000
+- tapOn: "Search beers|Hae oluita"
+- inputText: "Lapin Kulta Premium"
+- extendedWaitUntil:
+    visible: "Lapin Kulta Premium Export, .*"
+    timeout: 30000
+- hideKeyboard
+- tapOn: "Lapin Kulta Premium Export, .*"
+- extendedWaitUntil:
+    visible:
+      id: "beer-headline"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "1 in your cellar|1 kellarissasi"
+    timeout: 30000
+- tapOn: "Add bottles of Lapin Kulta Premium Export|Lisää pulloja: Lapin Kulta Premium Export"
+- extendedWaitUntil:
+    visible:
+      id: "chosen-beer"
+    timeout: 30000
+- tapOn: "One more|Yksi lisää"
+- tapOn: "Add|Lisää"
+- extendedWaitUntil:
+    visible: "Added 2 bottles of Lapin Kulta Premium Export.|Lisätty 2 pulloa: Lapin Kulta Premium Export."
+    timeout: 30000
+- assertNotVisible:
+    id: "chosen-beer"
+- extendedWaitUntil:
+    visible: "3 in your cellar|3 kellarissasi"
+    timeout: 30000
+- tapOn: "Close|Sulje"
+- tapOn: "Cellar|Kellari"
+- extendedWaitUntil:
+    visible: "3 beers · 8 bottles|3 olutta · 8 pulloa"
+    timeout: 30000
+- assertVisible: "Lapin Kulta Premium Export, .*"

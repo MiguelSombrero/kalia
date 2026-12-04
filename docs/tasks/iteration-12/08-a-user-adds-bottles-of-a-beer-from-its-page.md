@@ -79,18 +79,18 @@ from the page, as the Cellar tab does.
 - [ ] A component test shows the page's action and the tab bar's Add action on
       the page each opening the form with the beer filled in, the Add action's
       accessible name naming the beer
-- [ ] A component test shows the form for a beer submitting once with the
+- [x] A component test shows the form for a beer submitting once with the
       chosen container, dates and quantity, and the cellar and the held count
       read again after it
-- [ ] A component test shows a double tap sending one request, a `409` leaving
+- [x] A component test shows a double tap sending one request, a `409` leaving
       the form open with its message and a retry, a `404` shown as an
       answer, and an add past the cellar's limit naming how many still fit
-- [ ] A component test shows a contributor's own pending beer offering the
+- [x] A component test shows a contributor's own pending beer offering the
       action and taking bottles, and a signed-out visitor offered sign-in
 - [ ] A Maestro flow adds bottles of a seeded beer from its page and finds them
       in the cellar on Android, and was confirmed to fail without the action
 - [ ] The product owner used the flow on both platforms and signed it off
-- [ ] `make verify-fast` is green
+- [x] `make verify-fast` is green
 
 ## Notes
 

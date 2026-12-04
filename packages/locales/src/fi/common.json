@@ -835,6 +835,11 @@
       "hint": "Kellari pitää kirjaa pulloistasi."
     },
     "added_one": "Lisätty {{count}} pullo: {{beer}}.",
-    "added_other": "Lisätty {{count}} pulloa: {{beer}}."
+    "added_other": "Lisätty {{count}} pulloa: {{beer}}.",
+    "addBottlesOf": "Lisää pulloja: {{beer}}",
+    "problem": {
+      "conflict": "Kellariasi muutettiin samaan aikaan toisaalla, joten mitään ei tallennettu. Yritä uudelleen.",
+      "beerGone": "Olut ei ole enää katalogissa, joten mitään ei lisätty."
+    }
   }
 }
