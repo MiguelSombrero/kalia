@@ -2,6 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react-native";
 import type { ComponentProps } from "react";
 import { AccessibilityInfo } from "react-native";
 
+import { TextButton as Button } from "@/components/TextButton";
 import { atLargestFontScale } from "@/testing/atLargestFontScale";
 import { expectAccessibleStructure } from "@/testing/expectAccessibleStructure";
 import { expectScalesWithText } from "@/testing/expectScalesWithText";
@@ -156,6 +157,22 @@ describe("AddForm with a beer chosen", () => {
     await press("Add");
 
     expect(onChangeBeer).toHaveBeenCalledTimes(1);
+    expect(onSubmit).toHaveBeenCalledWith(HELD, { containerType: "BOTTLE", brewedDate: null, bestBeforeDate: null, quantity: 2 });
+  });
+
+  it("offers no way to change the beer when its owner gives none", async () => {
+    await renderForm({ picked: HELD, onChangeBeer: undefined });
+
+    expect(screen.queryByRole("button", { name: "Change beer" })).toBeNull();
+  });
+
+  it("shows its owner's problem above Add, and a retry the owner is given sends the form's values again", async () => {
+    const { onSubmit } = await renderForm({ picked: HELD, error: (retry) => <Button label="Retry the add" onPress={retry} /> });
+
+    await press("One more");
+    await press("Retry the add");
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
     expect(onSubmit).toHaveBeenCalledWith(HELD, { containerType: "BOTTLE", brewedDate: null, bestBeforeDate: null, quantity: 2 });
   });
 

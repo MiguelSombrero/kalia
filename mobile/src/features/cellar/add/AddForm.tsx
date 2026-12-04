@@ -28,11 +28,11 @@ type AddFormProps = {
   held: AddableBeer[];
   picked: AddableBeer | null;
   onPick: (beer: AddableBeer) => void;
-  onChangeBeer: () => void;
+  onChangeBeer?: () => void;
   onSuggest: (name: string) => void;
   onSubmit: (beer: AddableBeer, values: BottleFormValues) => void | Promise<void>;
   onClose: () => void;
-  error?: ReactNode;
+  error?: (retry: () => void) => ReactNode;
 };
 
 export const AddForm = ({ access, query, onQueryChange, onSearch, search, held, picked, onPick, onChangeBeer, onSuggest, onSubmit, onClose, error }: AddFormProps) => {
@@ -67,7 +67,7 @@ export const AddForm = ({ access, query, onQueryChange, onSearch, search, held, 
       footer={
         picked ? (
           <View style={spacing.lines}>
-            {error}
+            {error?.(() => void submit?.())}
             <ActionButton
               maxFontSizeMultiplier={titleScale.maxFontSizeMultiplier}
               label={bottles.isSubmitting ? t("cellar.add.submitting") : t("cellar.add.submit")}
@@ -83,9 +83,11 @@ export const AddForm = ({ access, query, onQueryChange, onSearch, search, held, 
         <View style={spacing.blocks}>
           <View>
             <ChosenBeer beer={picked} />
-            <View style={styles.change}>
-              <TextButton label={t("addForm.change")} onPress={onChangeBeer} />
-            </View>
+            {onChangeBeer ? (
+              <View style={styles.change}>
+                <TextButton label={t("addForm.change")} onPress={onChangeBeer} />
+              </View>
+            ) : null}
           </View>
           <BottleFields mode="add" form={bottles} />
         </View>

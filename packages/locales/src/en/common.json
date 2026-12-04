@@ -835,6 +835,11 @@
       "hint": "Your cellar keeps track of the bottles you own."
     },
     "added_one": "Added {{count}} bottle of {{beer}}.",
-    "added_other": "Added {{count}} bottles of {{beer}}."
+    "added_other": "Added {{count}} bottles of {{beer}}.",
+    "addBottlesOf": "Add bottles of {{beer}}",
+    "problem": {
+      "conflict": "Your cellar was changed somewhere else at the same moment, so nothing was saved. Try again.",
+      "beerGone": "This beer is no longer in the catalog, so nothing was added."
+    }
   }
 }

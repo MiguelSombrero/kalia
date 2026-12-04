@@ -21,3 +21,5 @@ export const heldBeers = (entries: CellarEntry[], locale: string): AddableBeer[]
     .filter((entry) => !entry.withdrawn)
     .map((entry) => ({ ...entry.beer, pending: false, held: entry.quantity }))
     .sort((a, b) => a.name.localeCompare(b.name, locale, { sensitivity: "base" }));
+
+export type AddProblem = { kind: "conflict" } | { kind: "beerGone" } | { kind: "cellarFull"; limit: number; remaining: number } | { kind: "failed"; error: unknown };
