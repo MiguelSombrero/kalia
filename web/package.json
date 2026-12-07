@@ -12,7 +12,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.6",
+    "@hookform/resolvers": "^7.0.10",
     "@kalia/api": "*",
     "@kalia/locales": "*",
     "@opentelemetry/api": "^1.9.1",
