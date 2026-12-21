@@ -1,4 +1,4 @@
-FROM quay.io/keycloak/keycloak:26.8.2-3
+FROM quay.io/keycloak/keycloak:26.8.3-0
 
 ENV KC_DB=postgres
 ENV KC_HEALTH_ENABLED=true
