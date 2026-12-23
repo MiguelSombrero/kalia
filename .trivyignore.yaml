@@ -30,164 +30,122 @@
 # rest (ADR-0024). An entry suppresses its ID in every image, whatever its
 # statement names, so scan every image the workflow scans before deleting one.
 vulnerabilities:
-  - id: CVE-2026-107364
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-112315
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-112316
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-112317
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-112318
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-112319
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-112320
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-112321
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-112322
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-112323
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-116587
-    statement: "go-jose in the tempo and tempo-cli binaries of grafana/otel-lgtm (0.41.0, published 2026-11-13, is the newest tag); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-118380
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-119079
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-21728
-    statement: "the Tempo data source plugin bundled in grafana/otel-lgtm (0.41.0, published 2026-11-13, is the newest tag) vendors github.com/grafana/tempo at a Go pseudo-version Trivy reads as older than the fix; ends when a newer tag ships or Trivy stops reporting it"
-    expired_at: 2026-12-15
-  - id: CVE-2026-28377
-    statement: "the tempo-query binary in grafana/otel-lgtm (0.41.0, published 2026-11-13, is the newest tag): Trivy reads its Go pseudo-version as older than the fix in 2.10.3, though the binary is Tempo 3.1.1, and its storage is `backend: local`, so no S3 key exists to disclose; ends when a newer tag ships or Trivy stops reporting it"
-    expired_at: 2026-12-15
-  - id: CVE-2026-71199
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-71200
-    statement: "krb5-libs in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-8286
-    statement: "curl-minimal and libcurl in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still ships 7.76.1-43.el9 against the fixed 7.76.1-44.el9_9.1: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-8458
-    statement: "curl-minimal and libcurl in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still ships 7.76.1-43.el9 against the fixed 7.76.1-44.el9_9.1: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-8927
-    statement: "curl-minimal and libcurl in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still ships 7.76.1-43.el9 against the fixed 7.76.1-44.el9_9.1: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-9547
-    statement: "curl-minimal and libcurl in grafana/otel-lgtm's Red Hat base (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still ships 7.76.1-43.el9 against the fixed 7.76.1-44.el9_9.1: its RHEL layer predates the fixed package); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
   - id: CVE-2025-61726
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2025-61729
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2025-68121
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-102554
-    statement: "Keycloak's bundled guava (Keycloak 26.8.2-3 is the pinned and newest tag and still ships the vulnerable guava 33.6.0-jre; fixed in 33.7.2); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-111943
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); Go binaries in grafana/otel-lgtm (0.41.0, the pinned tag); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
+  - id: CVE-2026-21728
+    statement: "the Tempo data source plugin bundled in grafana/otel-lgtm 0.44.0, the newest tag, vendors github.com/grafana/tempo at a Go pseudo-version Trivy reads as older than the fix; ends when a newer tag ships or Trivy stops reporting it"
+    expired_at: 2027-01-22
   - id: CVE-2026-25679
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-27145
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
+  - id: CVE-2026-28377
+    statement: "the Tempo binaries and data source plugin of grafana/otel-lgtm 0.44.0, the newest tag: Trivy reads their Go pseudo-version as older than the fix in 2.10.3, though the binary is Tempo 3.1.2, and its storage is `backend: local`, so no S3 key exists to disclose; ends when a newer tag ships or Trivy stops reporting it"
+    expired_at: 2027-01-22
   - id: CVE-2026-32280
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-32281
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-32283
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-33811
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-33814
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-33818
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-39820
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-39821
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-39822
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-39836
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-42499
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-42504
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-56853
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-56858
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-56859
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-56860
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-56862
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-78661
-    statement: "golang.org/x/net in Go binaries of grafana/otel-lgtm (0.41.0 is the pinned tag and 0.41.1, published 2026-11-20 and the newest, still carries it); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "grafana/otel-lgtm 0.44.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
   - id: CVE-2026-78667
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); Go binaries in grafana/otel-lgtm (0.41.0, the pinned tag); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0 and grafana/otel-lgtm 0.44.0: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
   - id: CVE-2026-78669
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); Go binaries in grafana/otel-lgtm (0.41.0, the pinned tag); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0 and grafana/otel-lgtm 0.44.0: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
   - id: CVE-2026-97031
-    statement: "the gosu binary in postgres (postgres:19.0 is the pinned tag and still carries it: gosu was built with an old Go toolchain); Go binaries in grafana/otel-lgtm (0.41.0, the pinned tag); ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
-  - id: CVE-2026-97054
-    statement: "Go stdlib (net/http MaxBytesReader) in the binaries of grafana/alloy (v1.22.0), grafana/otel-lgtm (0.41.0), oliver006/redis_exporter (v1.97.0), quay.io/adorsys/keycloak-config-cli (6.5.1-26.5.5, its pebble) and postgres (gosu; pinned 18.6, and 18.7 still carries it): each is the newest tag and was built with Go older than 1.26.11 / 1.27.4, the fixed versions, so no patched tag exists for any of them; ends when upstream ships a fixed image"
-    expired_at: 2026-12-15
+    statement: "the gosu binary in postgres:19.0 and grafana/otel-lgtm 0.44.0: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
+  - id: CVE-2026-97044
+    statement: "grafana/alloy v1.23.0, the gosu binary in postgres:19.0, prometheuscommunity/postgres-exporter v0.21.1, grafana/otel-lgtm 0.44.0 and the pebble binary in keycloak-config-cli 6.6.0-26.8.1: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
+  - id: CVE-2026-97048
+    statement: "the gosu binary in postgres:19.0, prometheuscommunity/postgres-exporter v0.21.1, grafana/otel-lgtm 0.44.0 and the pebble binary in keycloak-config-cli 6.6.0-26.8.1: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
+  - id: CVE-2026-97049
+    statement: "the gosu binary in postgres:19.0, prometheuscommunity/postgres-exporter v0.21.1, grafana/otel-lgtm 0.44.0 and the pebble binary in keycloak-config-cli 6.6.0-26.8.1: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
+  - id: CVE-2026-97050
+    statement: "prometheuscommunity/postgres-exporter v0.21.1, grafana/otel-lgtm 0.44.0 and the pebble binary in keycloak-config-cli 6.6.0-26.8.1: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
+  - id: CVE-2026-97053
+    statement: "the gosu binary in postgres:19.0, prometheuscommunity/postgres-exporter v0.21.1, grafana/otel-lgtm 0.44.0 and the pebble binary in keycloak-config-cli 6.6.0-26.8.1: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
+  - id: CVE-2026-111943
+    statement: "the gosu binary in postgres:19.0 and grafana/otel-lgtm 0.44.0: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
+  - id: CVE-2026-146838
+    statement: "grafana/otel-lgtm 0.44.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
+  - id: CVE-2026-150246
+    statement: "grafana/alloy v1.23.0 and grafana/otel-lgtm 0.44.0: the newest upstream tag of each still carries it; ends when upstream ships fixed images"
+    expired_at: 2027-01-22
+  - id: GHSA-vf52-ppm4-c35w
+    statement: "grafana/otel-lgtm 0.44.0: the newest upstream tag still carries it; ends when upstream ships a fixed image"
+    expired_at: 2027-01-22
 
-# Debian's ssl-cert package ships this self-signed key in every image that
-# installs it, postgres included, so that a service can start with TLS before
-# it has a certificate. It is public and protects nothing; Trivy's secret
-# scanner reports it as a private key.
-secrets:
-  - id: private-key
-    paths:
-      - /etc/ssl/private/ssl-cert-snakeoil.key
-    statement: Debian ssl-cert's public self-signed snakeoil key in the postgres image, not a credential; ends when the image stops shipping it
-    expired_at: 2026-12-15
+  # --- npm dependencies.
+  - id: CVE-2026-145164
+    statement: "domutils 3.2.2 in package-lock.json, through react-native-svg and css-select 5, which requires domutils 3: the fix is domutils 4.1.0, which css-select 5 cannot run on (its isTag export is gone). Only react-native-svg/css loads it and mobile/ imports the package root alone; ends when react-native-svg takes a css-select built on domutils 4"
+    expired_at: 2027-01-22
+  - id: CVE-2026-145165
+    statement: "domutils 3.2.2 in package-lock.json, through react-native-svg and css-select 5, which requires domutils 3: the fix is domutils 4.1.0, which css-select 5 cannot run on (its isTag export is gone). Only react-native-svg/css loads it and mobile/ imports the package root alone; ends when react-native-svg takes a css-select built on domutils 4"
+    expired_at: 2027-01-22
