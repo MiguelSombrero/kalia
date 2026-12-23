@@ -16,10 +16,10 @@ dates and a quantity of up to twenty-four.
 
 On a beer's page: what the signed-in user already holds of it, and an action
 that opens [task 07](07-design-the-add-action-and-finding-the-beer-to-add.md)'s
-Add form with that beer filled in and adds the bottles. On this page the tab
-bar's Add action opens the same form, its label naming the beer. The cellar and what is held are read again after the
-add, and the user is told it was added. A signed-out visitor is offered sign-in
-from the page, as the Cellar tab does.
+Add form with that beer filled in and adds the bottles. The page is a sheet that
+covers the tab bar, so this action is the page's way in. The cellar and what is
+held are read again after the add, and the user is told it was added. A
+signed-out visitor is offered sign-in from the page, as the Cellar tab does.
 
 ## Non-goals
 
@@ -53,6 +53,9 @@ from the page, as the Cellar tab does.
 - **The action opens [task 07](07-design-the-add-action-and-finding-the-beer-to-add.md)'s
   Add form with this beer filled in,** from the page's cellar action and from the
   tab bar's Add action on this page alike.
+  *Amended 2026-12-23* (product owner): the page's sheet covers the tab bar, as
+  [task 07's design record](../../design-records/iteration-12-07-add-form.md)
+  found, so this task asks only for the page's action.
 - **A `409` leaves the form open with a message and a retry:** the cellar was
   changed somewhere else at the same moment and nothing was saved, as the web
   says it. Nothing is repeated without the user. This binds
@@ -76,9 +79,8 @@ from the page, as the Cellar tab does.
 
 ## Acceptance criteria
 
-- [ ] A component test shows the page's action and the tab bar's Add action on
-      the page each opening the form with the beer filled in, the Add action's
-      accessible name naming the beer
+- [x] A component test shows the page's action opening the form with the beer
+      filled in, the action's accessible name naming the beer
 - [x] A component test shows the form for a beer submitting once with the
       chosen container, dates and quantity, and the cellar and the held count
       read again after it
@@ -87,7 +89,7 @@ from the page, as the Cellar tab does.
       answer, and an add past the cellar's limit naming how many still fit
 - [x] A component test shows a contributor's own pending beer offering the
       action and taking bottles, and a signed-out visitor offered sign-in
-- [ ] A Maestro flow adds bottles of a seeded beer from its page and finds them
+- [x] A Maestro flow adds bottles of a seeded beer from its page and finds them
       in the cellar on Android, and was confirmed to fail without the action
 - [ ] The product owner used the flow on both platforms and signed it off
 - [x] `make verify-fast` is green
