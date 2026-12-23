@@ -1,11 +1,11 @@
 appId: fi.kalia.app
 name: A signed-in user adds bottles of a beer from its page and finds them in the cellar
 ---
-# Reads the cellar scripts/seed-cellar.mjs puts in place before the flows run:
-# three bottles of Lapin Kulta among "3 beers · 6 bottles".
+# It writes, so it lives in writes/ and runs on a cellar scripts/seed-cellar.mjs
+# seeds anew for it: "3 beers · 6 bottles", one of them this beer.
 - launchApp:
     clearState: true
-- runFlow: subflows/sign-in-as-testuser.yaml
+- runFlow: ../subflows/sign-in-as-testuser.yaml
 - tapOn: "Catalog|Oluet"
 - extendedWaitUntil:
     visible:

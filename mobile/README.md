@@ -238,7 +238,7 @@ node scripts/mobile-e2e.mjs install-maestro   # once: the pinned Maestro, checks
 make mobile-e2e                               # starts and seeds the stack, then runs the flows on every platform this host has
 ```
 
-It first replaces the seeded account's cellar with a known one through the API (`scripts/seed-cellar.mjs`), as a flow that reads the cellar needs; shared steps such as signing in are subflows under `.maestro/subflows/`, which Maestro does not run on its own.
+It first replaces the seeded account's cellar with a known one through the API (`scripts/seed-cellar.mjs`), as a flow that reads the cellar needs. A flow that changes the cellar lives in `.maestro/writes/`: each runs after the reading flows, on a cellar seeded anew, so no flow sees another's bottles. Shared steps such as signing in are subflows under `.maestro/subflows/`, which Maestro does not run on its own.
 It builds a release app and runs `.maestro/` on each platform present, failing
 when none ran ([ADR-0096](../docs/adr/0096-mobile-unit-tests-run-on-jest-and-end-to-end-flows-on-maestro-with-android-the-only-ci-platform.md)).
 `--platform ios|android` picks one; `KALIA_E2E_IOS_DEVICE` (default `iPhone 17`, or
