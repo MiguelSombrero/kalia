@@ -172,7 +172,7 @@ a manifest; don't restate what the manifest says.
 - springdoc-openapi (OpenAPI spec and Swagger UI)
 - Spring Security OAuth2 resource server (JWT validation against Keycloak, [ADR-0028](docs/adr/0028-resource-server-and-current-user.md))
 - Micrometer (Prometheus registry and the OpenTelemetry tracing bridge, which exports spans over OTLP only with the observability profile on, [ADR-0088](docs/adr/0088-both-tiers-log-json-and-share-a-trace-id-and-count-failures-without-a-viewer.md))
-- `pom.xml` overrides Tomcat and the two Jackson BOMs past Spring Boot's versions to clear a CVE; each carries an XML comment naming the CVE and when to drop it
+- `pom.xml` overrides the two Jackson BOMs past Spring Boot's versions to clear a CVE; each carries an XML comment naming the CVE and when to drop it
 
 ### Web app
 
@@ -188,7 +188,7 @@ a manifest; don't restate what the manifest says.
 - next-auth 5, still a beta line (OIDC code flow with PKCE, ADR-0025); ioredis and a custom Valkey adapter for the session store; jose (back-channel logout token, ADR-0031)
 - @prometheus-io/client (the token-gated `/api/metrics`, ADR-0088)
 - @vercel/otel (OpenTelemetry spans over OTLP, only with the observability profile on, [ADR-0114](docs/adr/0114-an-opt-in-profile-stores-traces-logs-and-metrics-in-one-local-grafana-container-an-agent-reads-through-a-bounded-interface.md))
-- **No `package.json` `overrides`.** One stays only while `npm audit` is clean only with it, and comes out once it is clean without it. Re-test when an audit finding names a package an override once covered, or `next` pins a vulnerable one
+- **A `package.json` `overrides` entry is the exception.** One stays only while `npm audit` is clean only with it, and comes out once it is clean without it. Re-test when an audit finding names a package an override once covered, or `next` pins a vulnerable one. In place: `simple-plist` (under the Expo splash screen's prebuild) takes `plist` 5 in place of its own `^3.0.5`
 
 ### Mobile app
 
