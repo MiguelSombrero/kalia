@@ -1,6 +1,6 @@
 # Task 08: A user adds bottles of a beer from its page
 
-- **Status:** refined
+- **Status:** done
 - **Iteration:** [12](../iteration-12.md)
 - **Covers:** DW-1
 
@@ -91,7 +91,7 @@ signed-out visitor is offered sign-in from the page, as the Cellar tab does.
       action and taking bottles, and a signed-out visitor offered sign-in
 - [x] A Maestro flow adds bottles of a seeded beer from its page and finds them
       in the cellar on Android, and was confirmed to fail without the action
-- [ ] The product owner used the flow on both platforms and signed it off
+- [x] The product owner used the flow on both platforms and signed it off
 - [x] `make verify-fast` is green
 
 ## Notes
