@@ -94,8 +94,8 @@ tasks that follow need:
 - **The tab bar's button** is named "Add a beer", except on a cellar entry, where
   it is named "Add bottles of …" and opens the form filled in. A beer's catalog
   page is a sheet that covers the tab bar, so the button cannot be pressed there:
-  task 08's criterion that expects it on that page cannot be met as written, and
-  the page's own button is the way. No task builds the cellar entry's part yet
+  the page's own button is the way, and task 08's criterion asks for that alone
+  (amended 2026-12-23). No task builds the cellar entry's part yet
   (SHOULD-150 in the [quality backlog](../tasks/quality-backlog.md)).
 - **A new beer**, designed here and built by
   [task 26](../tasks/iteration-12/26-a-user-suggests-a-beer-the-catalog-lacks-while-adding-bottles-of-it.md):
