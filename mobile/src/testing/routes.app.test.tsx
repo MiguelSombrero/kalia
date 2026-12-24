@@ -20,6 +20,12 @@ const pickerOf = (field: RegExp, firstOption: RegExp): Pick<Case, "then"> => ({
     await screen.findByText(firstOption);
   },
 });
+const openAddSheet = (heading: RegExp | string): Pick<Case, "then"> => ({
+  then: async () => {
+    await fireEvent.press(screen.getByRole("button", { name: /^(Add bottles of|Lisää pulloja:) Pale Ale$/ }));
+    await screen.findByRole("heading", { name: typeof heading === "string" ? new RegExp(heading === "Add bottles" ? "^(Add bottles|Lisää pulloja)$" : "^(Sign in to add bottles|Kirjaudu sisään lisätäksesi pulloja)$") : heading });
+  },
+});
 const CASES: Case[] = [
   { name: "the feed", file: "(tabs)/feed.tsx", ready: () => screen.findByRole("heading") },
   { name: "the catalog, with beers", file: "(tabs)/catalog.tsx", ready: () => screen.findByText("Stout") },
@@ -37,6 +43,9 @@ const CASES: Case[] = [
   { name: "the filters sheet's brewery picker", file: "filters-sheet.tsx", ready: () => screen.findByRole("button", { name: /^(Show|Näytä) / }), ...pickerOf(/^(Brewery|Panimo): /, /^Sinebrychoff$/) },
   { name: "the filters sheet's country picker", file: "filters-sheet.tsx", ready: () => screen.findByRole("button", { name: /^(Show|Näytä) / }), ...pickerOf(/^(Country|Maa): /, /^(Czechia|Tšekki)$/) },
   { name: "a beer's page", file: "beers/[id].tsx", ready: () => screen.findAllByText("Pale Ale") },
+  { name: "a beer's page, signed in, holding some", file: "beers/[id].tsx", auth: signedIn, ready: () => screen.findByText(/^3 (in your cellar|kellarissasi)$/) },
+  { name: "the add sheet for a beer, signed in", file: "beers/[id].tsx", auth: signedIn, ready: () => screen.findByText(/^3 (in your cellar|kellarissasi)$/), ...openAddSheet("Add bottles") },
+  { name: "the add sheet for a beer, signed out", file: "beers/[id].tsx", ready: () => screen.findAllByText("Pale Ale"), ...openAddSheet("Sign in to add bottles") },
   { name: "a beer that is not found", file: "beers/[id].tsx", beers: "missing", ready: () => screen.findByRole("heading") },
 ];
 

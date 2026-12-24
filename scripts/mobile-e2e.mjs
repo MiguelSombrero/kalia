@@ -17,7 +17,7 @@
 
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync, createReadStream, createWriteStream, existsSync, mkdirSync, openSync, rmSync } from "node:fs";
+import { appendFileSync, createReadStream, createWriteStream, existsSync, mkdirSync, openSync, readdirSync, rmSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { Readable } from "node:stream";
@@ -34,6 +34,7 @@ const MAESTRO_URL = `https://github.com/mobile-dev-inc/Maestro/releases/download
 
 const MOBILE = resolve(ROOT, "mobile");
 const FLOWS = resolve(MOBILE, ".maestro");
+const WRITE_FLOWS = resolve(FLOWS, "writes");
 const PREFLIGHT = resolve(MOBILE, "e2e-preflight", "launch-settings.yaml");
 const OUTPUT = resolve(MOBILE, "maestro-output");
 const APK = resolve(MOBILE, "android/app/build/outputs/apk/release/app-release.apk");
@@ -152,6 +153,23 @@ const runMaestro = (platform, deviceId, flows = FLOWS, name = platform) => {
     ["--platform", platform, "--device", deviceId, "test", "--format", "junit", "--output", join(dir, "report.xml"), "--test-output-dir", dir, flows],
     { cwd: MOBILE, env: { ...process.env, ...maestroEnv } },
   );
+};
+
+export const writeFlows = () =>
+  readdirSync(WRITE_FLOWS)
+    .filter((file) => file.endsWith(".yaml"))
+    .sort()
+    .map((file) => join(WRITE_FLOWS, file));
+
+// A flow that changes the cellar runs after every flow that reads it, on a
+// cellar of its own seeding, so none depends on another.
+export const runFlows = async (platform, deviceId, { seed = seedCellar, maestro = runMaestro, writes = writeFlows() } = {}) => {
+  await seed();
+  maestro(platform, deviceId);
+  for (const flow of writes) {
+    await seed();
+    maestro(platform, deviceId, flow, `${platform}-${basename(flow, ".yaml")}`);
+  }
 };
 
 const ios = {
@@ -416,14 +434,14 @@ const reverseStackPorts = (adb, serial) => {
   return () => ports.forEach((port) => spawnSync(adb, ["-s", serial, "reverse", "--remove", `tcp:${port}`], { stdio: "ignore" }));
 };
 
-const runIos = (command) => {
+const runIos = async (command) => {
   const { found, reason } = ios.candidates();
   if (reason) return { platform: "ios", status: "skipped", reason };
   try {
     const udid = ios.boot(found);
     if (command !== "test") ios.build(udid);
     if (command === "build") return { platform: "ios", status: "built" };
-    runMaestro("ios", udid);
+    await runFlows("ios", udid);
     return { platform: "ios", status: "passed" };
   } catch (error) {
     return { platform: "ios", status: "failed", reason: error.message };
@@ -480,7 +498,7 @@ const runAndroid = async (command, abi, headless) => {
         cleanup: () => stopEmulator(adb, serial),
       });
     }
-    runMaestro("android", serial);
+    await runFlows("android", serial);
     return { platform: "android", status: "passed" };
   } catch (error) {
     if (adb) spawnSync(adb, ["devices", "-l"], { stdio: "inherit" });
@@ -507,13 +525,9 @@ const main = async () => {
       throw new Error(`Maestro ${MAESTRO_VERSION} is not installed — run: node scripts/mobile-e2e.mjs install-maestro`);
     }
   }
-  if (command !== "build") {
-    const { beers, bottles } = await seedCellar();
-    console.log(`Seeded the cellar the flows read: ${beers} beers, ${bottles} bottles`);
-  }
   const results = [];
   for (const each of platform === "all" ? PLATFORMS : [platform]) {
-    results.push(each === "ios" ? runIos(command) : await runAndroid(command, abi, headless));
+    results.push(each === "ios" ? await runIos(command) : await runAndroid(command, abi, headless));
   }
   const { ok, lines } = verdict(results);
   console.log(`Mobile end-to-end flow (${command}):\n${lines.join("\n")}`);

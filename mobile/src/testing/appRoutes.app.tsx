@@ -12,6 +12,7 @@ import CellarRoute from "@/app/(tabs)/cellar/index";
 import FeedRoute from "@/app/(tabs)/feed";
 import TabsIndex from "@/app/(tabs)/index";
 import ProfileRoute from "@/app/(tabs)/profile";
+import AddBottlesSheet from "@/app/add-bottles-sheet";
 import AddSheet from "@/app/add-sheet";
 import BeerPage from "@/app/beers/[id]";
 import FiltersSheetRoute from "@/app/filters-sheet";
@@ -31,6 +32,7 @@ export const SCREENS: Record<string, string> = {
   "(tabs)/cellar/[id].tsx": "/cellar/1",
   "(tabs)/profile.tsx": "/profile",
   "add-sheet.tsx": "/add-sheet",
+  "add-bottles-sheet.tsx": "/add-bottles-sheet",
   "filters-sheet.tsx": "/filters-sheet",
   "sign-in-sheet.tsx": "/sign-in-sheet",
   "beers/[id].tsx": `/beers/${BEER_ID}`,
@@ -49,6 +51,8 @@ export const serveApi = (transport: jest.Mock, beers: Beers = "some") => {
     if (url.includes("/api/v1/breweries/countries")) return reply(200, ["CZ", "FI"]);
     if (url.includes("/api/v1/breweries")) return reply(200, page([{ id: "b1", name: "Sinebrychoff", countryCode: "FI", city: "Helsinki" }]));
     if (url.includes("/api/v1/profile")) return reply(200, { username: "maku", cellarPublic: false });
+    if (url.includes("/api/v1/cellar/holdings")) return reply(200, { held: [{ beerId: BEER_ID, quantity: 3 }], totalBeers: 1, totalBottles: 3 });
+    if (url.includes("/api/v1/cellar/bottles")) return reply(201, [{ id: "new-1" }]);
     if (url.includes("/api/v1/cellar")) return reply(200, [entryOf({ id: "1", name: "Aamunkoi Hefeweizen" })]);
     if (beers === "fail") throw apiError("network", "Could not reach the backend", { traceId: "0af7651916cd43dd8448eb211c80319c" });
     if (beers === "missing" && url.includes(BEER_ID)) return reply(404, { title: "Not found" });
@@ -59,8 +63,12 @@ export const serveApi = (transport: jest.Mock, beers: Beers = "some") => {
   registerTransport(transport as unknown as Transport);
 };
 
-export const renderAppRoute = async (url: string, { locale = "en", auth = { status: "signedOut", expired: false } }: { locale?: Locale; auth?: AuthState } = {}) => {
-  const store = fakeTokenStore(auth);
+type FakeTokenStore = ReturnType<typeof fakeTokenStore>;
+
+export const renderAppRoute = async (
+  url: string,
+  { locale = "en", auth = { status: "signedOut", expired: false }, store = fakeTokenStore(auth) }: { locale?: Locale; auth?: AuthState; store?: FakeTokenStore } = {},
+) => {
   const Layout = () => (
     <AppProviders locale={locale} tokenStore={store}>
       <Stack screenOptions={{ headerShown: false }} />
@@ -79,6 +87,7 @@ export const renderAppRoute = async (url: string, { locale = "en", auth = { stat
       "(tabs)/cellar/[id]": CellarEntryRoute,
       "(tabs)/profile": ProfileRoute,
       "add-sheet": AddSheet,
+      "add-bottles-sheet": AddBottlesSheet,
       "filters-sheet": FiltersSheetRoute,
       "sign-in-sheet": SignInSheetRoute,
       "beers/[id]": BeerPage,
