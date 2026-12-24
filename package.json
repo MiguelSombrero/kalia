@@ -5,5 +5,10 @@
     "web",
     "mobile",
     "packages/*"
-  ]
+  ],
+  "overrides": {
+    "simple-plist": {
+      "plist": "^5.0.1"
+    }
+  }
 }

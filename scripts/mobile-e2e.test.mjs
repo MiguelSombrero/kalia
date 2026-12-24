@@ -6,6 +6,8 @@ import assert from "node:assert/strict";
 
 import { buildEnv, projectSteps } from "./mobile-build.mjs";
 import {
+  runFlows,
+  writeFlows,
   InfrastructureError,
   buildSteps,
   MAESTRO_VERSION,
@@ -284,4 +286,26 @@ test("a device that drops on the pre-flight is booted again, and two drops end a
     assert.match(error.message, /first command on the device failed before the flow ran/);
     return true;
   });
+});
+
+test("each flow that writes runs after the flows that read, on a cellar seeded anew for it", async () => {
+  const calls = [];
+  await runFlows("android", "emulator-1", {
+    seed: async () => calls.push("seed"),
+    maestro: (platform, device, flows, name) => calls.push([platform, device, flows, name]),
+    writes: ["/flows/writes/add.yaml", "/flows/writes/remove.yaml"],
+  });
+
+  assert.deepEqual(calls, [
+    "seed",
+    ["android", "emulator-1", undefined, undefined],
+    "seed",
+    ["android", "emulator-1", "/flows/writes/add.yaml", "android-add"],
+    "seed",
+    ["android", "emulator-1", "/flows/writes/remove.yaml", "android-remove"],
+  ]);
+});
+
+test("the flow that adds bottles is one of the flows that write", () => {
+  assert.ok(writeFlows().some((flow) => flow.endsWith("cellar-adds-bottles-from-beer-page.yaml")));
 });

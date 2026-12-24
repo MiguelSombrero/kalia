@@ -34,6 +34,7 @@ const RootLayout = () => {
             <Stack screenOptions={{ headerShown: false, animation: reducedMotion ? "fade" : "default", contentStyle: { backgroundColor: colors.background } }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="add-sheet" options={{ presentation: "formSheet", sheetAllowedDetents: Platform.select({ android: [0.9], default: [0.5, 0.9] }) }} />
+              <Stack.Screen name="add-bottles-sheet" options={{ presentation: "formSheet", sheetAllowedDetents: [0.95] }} />
               <Stack.Screen name="filters-sheet" options={{ presentation: "formSheet", sheetAllowedDetents: [0.95] }} />
               <Stack.Screen name="beers/[id]" options={{ presentation: "formSheet", sheetAllowedDetents: [0.95] }} />
               <Stack.Screen name="sign-in-sheet" options={{ presentation: "formSheet", sheetAllowedDetents: Platform.select({ android: [0.9], default: [0.5, 0.9] }) }} />

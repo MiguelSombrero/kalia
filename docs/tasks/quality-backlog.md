@@ -56,7 +56,7 @@ somewhere else. An issue that comes back after its task is done is a
 regression and gets a new ID, and its description names the ID it
 repeats, so the recurrence stays visible once the old entry is gone.
 
-**Highest issued:** MUST-28 · SHOULD-150 · COULD-175
+**Highest issued:** MUST-28 · SHOULD-150 · COULD-176
 
 ## MUST
 
@@ -529,6 +529,12 @@ repeats, so the recurrence stays visible once the old entry is gone.
   (`mobile/src/features/cellar/BottleForm.tsx`) is the first form where that
   costs something; whichever task mounts it decides whether a changed form asks
   first or refuses the swipe.
+- **COULD-176** *(confirmed 2026-12-23)* — the two Jackson overrides in
+  `backend/pom.xml` have outlived their reason: their comments describe Spring
+  Boot 4.1.1's BOM and say to remove them once the parent catches up, and 4.2.1's
+  Jackson 3.1.9 and 2.21.9 carry the fixes they were added for. Removing them
+  lowers both resolved versions, so it is a change of its own, with the manifest
+  scan and the backend suite as its check, and README's line about them goes too.
 
 ## Retired
 

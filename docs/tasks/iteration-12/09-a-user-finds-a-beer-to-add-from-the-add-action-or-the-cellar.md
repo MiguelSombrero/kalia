@@ -55,9 +55,10 @@ are updated with it.
 
 - **The flow is [task 07](07-design-the-add-action-and-finding-the-beer-to-add.md)'s
   Add form** with the beer field empty, from the Add action, the cellar's header
-  and the empty cellar's action alike; on a beer's page the Add action opens it
-  with that beer filled in, which [task 08](08-a-user-adds-bottles-of-a-beer-from-its-page.md)
-  builds.
+  and the empty cellar's action alike. A beer's page covers the tab bar, so it
+  opens the form for its beer from its own action, which
+  [task 08](08-a-user-adds-bottles-of-a-beer-from-its-page.md) builds (*amended
+  2026-12-23*, product owner).
 - **A signed-out visitor who signs in from Add comes back to the form where they
   left it,** with the beer if one was picked, and does not press Add again. The
   web's "Finish an add begun before signing in" stays in the
