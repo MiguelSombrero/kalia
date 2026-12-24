@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.2.0</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>fi.kalia</groupId>
@@ -29,11 +29,6 @@
 	<properties>
 		<java.version>25</java.version>
 		<spring-modulith.version>2.2.0</spring-modulith.version>
-		<!-- Overrides the Spring Boot 4.1.1 BOM's Tomcat 11.0.24, which carries
-		     CVE-2026-65182, CVE-2026-65905 and CVE-2026-68525 (all CRITICAL:
-		     security-constraint / FORM / DIGEST auth bypasses); fixed in
-		     11.0.25. Remove the override once the parent BOM catches up. -->
-		<tomcat.version>11.0.25</tomcat.version>
 		<!-- Overrides the Spring Boot 4.1.1 BOM's Jackson 2.x line (2.21.5),
 		     pulled in transitively by spring-modulith-events-jackson. It
 		     carries CVE-2026-68497 (HIGH: jackson-databind CPU DoS via
