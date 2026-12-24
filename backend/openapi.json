@@ -1923,8 +1923,8 @@
           "name" : "minAbv",
           "required" : false,
           "schema" : {
-            "maximum" : 100.0,
-            "minimum" : 0.0,
+            "maximum" : 100,
+            "minimum" : 0,
             "type" : "number"
           }
         }, {
@@ -1933,8 +1933,8 @@
           "name" : "maxAbv",
           "required" : false,
           "schema" : {
-            "maximum" : 100.0,
-            "minimum" : 0.0,
+            "maximum" : 100,
+            "minimum" : 0,
             "type" : "number"
           }
         }, {
